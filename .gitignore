@@ -1,0 +1,9 @@
+target/
+.venv/
+__pycache__/
+*.so
+*.pyd
+examples/output/
+benchmarks/cache/
+# The page that every record is written into. Many global ignore lists have HTML in them.
+!python/claimgraph/viewer/page.html

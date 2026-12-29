@@ -1,0 +1,2 @@
+# A written page: not part of the source, and too long to compare line by line.
+examples/*.html linguist-generated -diff

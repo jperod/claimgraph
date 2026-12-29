@@ -1,0 +1,37 @@
+{
+  "measured_with": {
+    "system": "Linux",
+    "python": "3.12.3",
+    "numpy": "2.6.0",
+    "pyodide": "314.0.8"
+  },
+  "page_megabytes": {
+    "claimgraph": 0.871424,
+    "numpy": 16.372027
+  },
+  "page_first_answer_ms": {
+    "claimgraph": 115.69999998807907,
+    "numpy": 2071.7000000029802
+  },
+  "page_later_answer_ms": {
+    "claimgraph": 1.7999999970197678,
+    "numpy": 4.5
+  },
+  "python_ms": {
+    "10000": {
+      "claimgraph": 1.0894440056290478,
+      "numpy": 1.586882004630752,
+      "plain": 22.724686990841292
+    },
+    "100000": {
+      "claimgraph": 10.537088994169608,
+      "numpy": 13.038232005783357,
+      "plain": 258.08175100246444
+    },
+    "1000000": {
+      "claimgraph": 106.97014999459498,
+      "numpy": 146.39222600089852,
+      "plain": 2978.687686001649
+    }
+  }
+}

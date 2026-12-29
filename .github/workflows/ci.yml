@@ -1,0 +1,44 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # Actions are fixed to one commit, because a tag can be moved to other code.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Install the Rust toolchain named in rust-toolchain.toml
+        run: rustup toolchain install
+
+      - name: Rust format, lint and tests
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --workspace --all-targets -- -D warnings
+          cargo test --locked -p claimgraph-core
+
+      - name: Python lint and tests, including the page in Chrome
+        run: |
+          uv run --locked ruff format --check
+          uv run --locked ruff check
+          uv run --locked pytest
+
+      - name: The source package can be built
+        run: uv build --python 3.12
+
+      - name: The example file is current
+        run: |
+          uv run --locked python examples/coffee_chain.py
+          git diff --exit-code -- examples

@@ -1,0 +1,19 @@
+[package]
+name = "claimgraph-python"
+description = "The core as a Python extension module, with PNG rendering"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "_core"
+crate-type = ["cdylib"]
+# The extension module can't be linked into a test program; Python tests cover it.
+test = false
+doc = false
+
+[dependencies]
+claimgraph-core = { path = "../core" }
+pyo3 = { version = "0.30", features = ["abi3-py312"] }
+resvg = { version = "0.51", default-features = false, features = ["fontdb"] }

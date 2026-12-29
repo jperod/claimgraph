@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="394">
+<style>
+  text { font: 13px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #191919 }
+  .title { font-size: 15px; font-weight: 600 } .value { font-weight: 600 }
+  .name { text-anchor: end; fill: #666 } .axis { stroke: #d9d9d9 }
+  .claimgraph { fill: #257de0 } .numpy, .plain { fill: #b8b8b8 }
+</style>
+<rect width="680" height="394" rx="8" fill="#fff"/>
+<text x="24" y="40" class="title">Calculation code inside the page</text>
+<path class="axis" d="M190 54v62"/>
+<text x="178" y="74" class="name">Claimgraph (Rust)</text>
+<path class="claimgraph" d="M190 61h17.3q4 0 4 4v10q0 4 -4 4h-17.3z"/>
+<text x="219.3" y="74" class="value">0.87 MB</text>
+<text x="178" y="104" class="name">NumPy, with Python</text>
+<path class="numpy" d="M190 91h396.0q4 0 4 4v10q0 4 -4 4h-396.0z"/>
+<text x="598.0" y="104" class="value">16 MB</text>
+<text x="24" y="158" class="title">From opening the page to the first answer</text>
+<path class="axis" d="M190 172v62"/>
+<text x="178" y="192" class="name">Claimgraph (Rust)</text>
+<path class="claimgraph" d="M190 179h18.3q4 0 4 4v10q0 4 -4 4h-18.3z"/>
+<text x="220.3" y="192" class="value">0.12 s</text>
+<text x="178" y="222" class="name">NumPy, with Python</text>
+<path class="numpy" d="M190 209h396.0q4 0 4 4v10q0 4 -4 4h-396.0z"/>
+<text x="598.0" y="222" class="value">2.1 s</text>
+<text x="24" y="276" class="title">1,000,000 simulations in Python</text>
+<path class="axis" d="M190 290v92"/>
+<text x="178" y="310" class="name">Claimgraph (Rust)</text>
+<path class="claimgraph" d="M190 297h10.4q4 0 4 4v10q0 4 -4 4h-10.4z"/>
+<text x="212.4" y="310" class="value">0.11 s</text>
+<text x="178" y="340" class="name">NumPy</text>
+<path class="numpy" d="M190 327h15.7q4 0 4 4v10q0 4 -4 4h-15.7z"/>
+<text x="217.7" y="340" class="value">0.15 s</text>
+<text x="178" y="370" class="name">Plain Python</text>
+<path class="plain" d="M190 357h396.0q4 0 4 4v10q0 4 -4 4h-396.0z"/>
+<text x="598.0" y="370" class="value">3.0 s</text>
+</svg>

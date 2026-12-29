@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="{{policy}}" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{{title}}</title>
+    <style>
+      {{styles}}
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1 id="title"></h1>
+        <p id="answer"></p>
+      </div>
+      <div class="tools">
+        <button id="open-all">Open all</button>
+        <button id="close-all">Close all</button>
+        <button id="zoom-out" aria-label="Zoom out">−</button>
+        <button id="zoom-in" aria-label="Zoom in">+</button>
+        <button id="fit">Fit</button>
+      </div>
+    </header>
+    <div id="what-if" role="status" hidden>
+      <span id="what-if-text"></span>
+      <button id="undo">Undo all changes</button>
+    </div>
+    <main>
+      <section aria-label="Diagram">
+        <div id="legend"></div>
+        <div id="diagram"></div>
+      </section>
+      <aside id="panel" aria-label="Details" tabindex="-1"></aside>
+    </main>
+    <script type="application/json" id="record">
+      {{record}}
+    </script>
+    <script type="text/plain" id="core">
+      {{core}}
+    </script>
+    <script>{{script}}</script>
+  </body>
+</html>

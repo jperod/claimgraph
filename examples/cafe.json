@@ -1,0 +1,173 @@
+{
+  "title": "A new café (made-up example)",
+  "as_of": "2030-01-15",
+  "metrics": [
+    {
+      "id": "customers",
+      "name": "Customers per day",
+      "unit": "customers per day",
+      "scope": "cafe",
+      "definition": "Paying customers on an open day."
+    },
+    {
+      "id": "spend",
+      "name": "Spend per customer",
+      "unit": "USD per customer",
+      "scope": "cafe",
+      "definition": "Average bill, without tax."
+    },
+    {
+      "id": "open_days",
+      "name": "Open days",
+      "unit": "days",
+      "scope": "cafe",
+      "definition": "Days open in a year."
+    },
+    {
+      "id": "running_costs",
+      "name": "Running costs",
+      "unit": "percent",
+      "scope": "cafe",
+      "scale": "share",
+      "definition": "Beans, staff and power, as a share of sales."
+    },
+    {
+      "id": "rent",
+      "name": "Rent",
+      "unit": "USD",
+      "scope": "cafe",
+      "definition": "Rent for a year."
+    },
+    {
+      "id": "sales",
+      "name": "Sales",
+      "unit": "USD",
+      "scope": "cafe",
+      "definition": "Sales in a year."
+    },
+    {
+      "id": "left_over",
+      "name": "Left after rent",
+      "unit": "USD",
+      "scope": "cafe",
+      "definition": "What the owner keeps in a year."
+    }
+  ],
+  "claims": [
+    {
+      "kind": "assumption",
+      "metric": "customers",
+      "period": { "end": "2030-01-15" },
+      "unit": "customers per day",
+      "low": 90,
+      "middle": 130,
+      "high": 160,
+      "basis": "sourced",
+      "reasoning": "Three cafés in the same street had 95, 128 and 150 on the days that were counted.",
+      "sources": [
+        {
+          "document": "Own count of three cafés, November 2029 (made up)",
+          "published_on": "2029-11-30"
+        }
+      ],
+      "set_by": { "kind": "agent", "name": "example-agent" },
+      "set_on": "2030-01-15"
+    },
+    {
+      "kind": "assumption",
+      "metric": "spend",
+      "period": { "end": "2030-01-15" },
+      "unit": "USD per customer",
+      "low": 5.5,
+      "middle": 6.5,
+      "high": 7.2,
+      "basis": "judgment",
+      "reasoning": "A coffee costs 4 dollars, and about half of the customers also buy food.",
+      "why_no_source": "The cafés nearby don't publish their average bill.",
+      "set_by": { "kind": "agent", "name": "example-agent" },
+      "set_on": "2030-01-15"
+    },
+    {
+      "kind": "assumption",
+      "metric": "open_days",
+      "period": { "end": "2030-01-15" },
+      "unit": "days",
+      "fixed_value": 310,
+      "basis": "judgment",
+      "reasoning": "Closed on Sundays and three holidays. The owner decides this.",
+      "why_no_source": "It is a choice, not a forecast.",
+      "set_by": { "kind": "person", "name": "Example owner" },
+      "set_on": "2030-01-15"
+    },
+    {
+      "kind": "assumption",
+      "metric": "running_costs",
+      "period": { "end": "2030-01-15" },
+      "unit": "percent",
+      "low": 72,
+      "middle": 78,
+      "high": 86,
+      "basis": "sourced",
+      "reasoning": "Half of small cafés spend 74 to 83% of their sales on this.",
+      "sources": [
+        {
+          "document": "Trade survey 2029, table 4 (made up)",
+          "published_on": "2029-06-01"
+        }
+      ],
+      "set_by": { "kind": "agent", "name": "example-agent" },
+      "set_on": "2030-01-15"
+    },
+    {
+      "kind": "fact",
+      "metric": "rent",
+      "period": { "end": "2030-01-15" },
+      "unit": "USD",
+      "value": 48000,
+      "verified": true,
+      "basis": "sourced",
+      "reasoning": "The yearly rent in the draft contract.",
+      "sources": [
+        {
+          "document": "Draft rental contract, page 2 (made up)",
+          "published_on": "2030-01-10"
+        }
+      ],
+      "set_by": { "kind": "agent", "name": "example-agent" },
+      "set_on": "2030-01-15"
+    },
+    {
+      "kind": "forecast",
+      "metric": "sales",
+      "period": { "end": "2030-01-15" },
+      "unit": "USD",
+      "formula": "customers * spend * open_days",
+      "observable": true,
+      "basis": "judgment",
+      "reasoning": "Every customer pays once per visit.",
+      "why_no_source": "It follows from what the words mean.",
+      "set_by": { "kind": "agent", "name": "example-agent" },
+      "set_on": "2030-01-15"
+    },
+    {
+      "kind": "forecast",
+      "metric": "left_over",
+      "period": { "end": "2030-01-15" },
+      "unit": "USD",
+      "formula": "sales * (1 - running_costs) - rent",
+      "observable": true,
+      "basis": "judgment",
+      "reasoning": "What is left of the sales after running costs and rent.",
+      "why_no_source": "It follows from what the words mean.",
+      "set_by": { "kind": "agent", "name": "example-agent" },
+      "set_on": "2030-01-15"
+    }
+  ],
+  "decision": {
+    "metric": "left_over",
+    "above": 0,
+    "meaning": "Above 0, the café earns its rent back.",
+    "answer_if_above": "The café earns its rent",
+    "answer_if_not_above": "The café loses money"
+  }
+}

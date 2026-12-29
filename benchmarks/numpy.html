@@ -1,0 +1,18 @@
+<!doctype html>
+<title>The café with NumPy in the browser</title>
+<script type="module">
+  import { loadPyodide } from "./pyodide.mjs";
+  const python = await loadPyodide({ indexURL: "./" });
+  await python.loadPackage("numpy");
+  python.runPython(await (await fetch("cafe_numpy.py")).text());
+  const calculate = () => python.runPython("cafe(10_000)").destroy();
+  calculate();
+  const first = performance.now();
+  let again = Infinity;
+  for (let round = 0; round < 10; round++) {
+    const start = performance.now();
+    calculate();
+    again = Math.min(again, performance.now() - start);
+  }
+  window.done = { first, again };
+</script>

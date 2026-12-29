@@ -1,0 +1,398 @@
+
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  color: var(--ink);
+  font:
+    14px/1.5 Inter,
+    system-ui,
+    sans-serif;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 20px;
+  line-height: 1.3;
+}
+h2 {
+  font-size: 17px;
+  line-height: 1.35;
+}
+h3 {
+  margin: 20px 0 4px;
+  font-size: 13px;
+}
+.quiet {
+  color: var(--muted);
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 16px 24px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.tools {
+  display: flex;
+  gap: 6px;
+}
+button {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+button:hover {
+  border-color: var(--muted);
+}
+:focus-visible {
+  outline: 2px solid var(--fact);
+  outline-offset: 1px;
+}
+#what-if {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 24px;
+  background: var(--warning);
+  color: var(--on-warning);
+}
+#what-if button {
+  border-color: currentcolor;
+  background: transparent;
+}
+main {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  min-height: 0;
+}
+main > section {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+#diagram {
+  flex: 1;
+  overflow: auto;
+}
+#diagram svg {
+  display: block;
+  margin: 0 auto;
+}
+#panel {
+  overflow: auto;
+  padding: 20px 24px 40px;
+  border-left: 1px solid var(--border);
+  outline-offset: -2px;
+}
+.card,
+.row {
+  cursor: pointer;
+}
+.card:hover .box,
+.card.selected .box {
+  stroke: var(--ink);
+}
+.row:hover .hit,
+.row.selected .hit {
+  fill: var(--border);
+}
+.card:focus-visible,
+.row:focus-visible {
+  outline: none;
+}
+.card:focus-visible .box,
+.row:focus-visible .hit {
+  stroke: var(--fact);
+  stroke-width: 2;
+}
+.link.connected {
+  stroke: var(--muted);
+}
+#legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding: 10px 24px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 2px;
+}
+.mark {
+  width: 13px;
+  height: 12px;
+  margin-right: 5px;
+  vertical-align: -1px;
+}
+.fact,
+.actual {
+  fill: var(--fact);
+}
+.assumption {
+  fill: var(--assumption);
+}
+.forecast {
+  fill: var(--forecast);
+}
+.warning {
+  fill: var(--warning);
+}
+.on-warning {
+  fill: var(--on-warning);
+}
+#panel > button:first-child {
+  margin-bottom: 14px;
+}
+form > * + * {
+  margin-top: 8px;
+}
+.big {
+  margin-top: 8px;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.reason {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+th {
+  color: var(--muted);
+  font-weight: 400;
+  text-align: left;
+}
+th,
+td {
+  padding: 4px 8px 4px 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+td + td,
+th + th {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+.link-button:hover {
+  text-decoration-color: currentcolor;
+}
+code {
+  display: block;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font:
+    12px/1.6 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+}
+a {
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+ul {
+  margin: 0;
+  padding-left: 18px;
+}
+details {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+summary {
+  cursor: pointer;
+}
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fields label {
+  color: var(--muted);
+  font-size: 12px;
+}
+.fields input {
+  display: block;
+  width: 96px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+}
+.notice,
+.problem {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--warning);
+}
+.histogram {
+  margin: 12px 0 0;
+}
+.histogram svg {
+  display: block;
+  width: 100%;
+  height: 72px;
+}
+.histogram .bar:hover {
+  opacity: 0.6;
+}
+.histogram figcaption {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12px;
+}
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  margin: 14px 0 6px;
+  font-size: 12px;
+}
+.key i {
+  display: inline-block;
+  width: 12px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 2px;
+}
+.key span:last-child {
+  flex-basis: 100%;
+}
+.key .today {
+  width: 3px;
+  height: 12px;
+  vertical-align: -1px;
+}
+.same {
+  background: var(--muted);
+}
+.other {
+  background: var(--warning);
+}
+.today {
+  background: var(--ink);
+}
+.group {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+.group h3 {
+  margin: 0;
+}
+.group > span {
+  white-space: nowrap;
+}
+.test {
+  padding: 9px 0 10px;
+  border-bottom: 1px solid var(--border);
+}
+.test-name {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.track {
+  position: relative;
+  height: 14px;
+  margin: 6px 0 3px;
+}
+.track i {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+}
+.track .zone {
+  top: 0;
+  bottom: 0;
+  opacity: 0.16;
+}
+.track .today {
+  top: -1px;
+  bottom: -1px;
+  min-width: 3px;
+  margin-left: -1.5px;
+}
+.ends {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.ends strong {
+  color: var(--ink);
+}
+.tipping-point {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--warning) 16%, transparent);
+}
+@media (max-width: 900px) {
+  body {
+    height: auto;
+  }
+  main {
+    display: block;
+  }
+  #panel {
+    border-top: 1px solid var(--border);
+    border-left: 0;
+  }
+}

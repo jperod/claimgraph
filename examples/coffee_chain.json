@@ -1,0 +1,686 @@
+{
+  "title": "Coffee Chain: a roastery without a loan? (made-up example)",
+  "as_of": "2030-01-15",
+  "timeline": {
+    "first_index": 0,
+    "periods": [
+      {
+        "start": "2029-01-01",
+        "end": "2029-12-31"
+      },
+      {
+        "start": "2030-01-01",
+        "end": "2030-12-31"
+      },
+      {
+        "start": "2031-01-01",
+        "end": "2031-12-31"
+      },
+      {
+        "start": "2032-01-01",
+        "end": "2032-12-31"
+      }
+    ]
+  },
+  "metrics": [
+    {
+      "id": "shops",
+      "name": "Shops",
+      "definition": "Shops open at year end.",
+      "unit": "shops",
+      "scope": "example",
+      "scale": "plain",
+      "lowest": 0.0,
+      "aliases": [],
+      "distinct_from": {},
+      "topic": ""
+    },
+    {
+      "id": "shop_growth",
+      "name": "Growth in shops",
+      "definition": "Change in shops over a year.",
+      "unit": "percent",
+      "scope": "example",
+      "scale": "plain",
+      "lowest": -100.0,
+      "aliases": [],
+      "distinct_from": {},
+      "topic": ""
+    },
+    {
+      "id": "sales_per_shop",
+      "name": "Sales per shop",
+      "definition": "Average yearly sales.",
+      "unit": "USD per shop",
+      "scope": "example",
+      "scale": "positive",
+      "aliases": [],
+      "distinct_from": {},
+      "topic": ""
+    },
+    {
+      "id": "sales",
+      "name": "Sales",
+      "definition": "Sales of all shops in a year.",
+      "unit": "USD",
+      "scope": "example",
+      "scale": "plain",
+      "aliases": [],
+      "distinct_from": {},
+      "topic": ""
+    },
+    {
+      "id": "margin",
+      "name": "Profit margin",
+      "definition": "Profit after tax, as a share of sales.",
+      "unit": "percent",
+      "scope": "example",
+      "scale": "plain",
+      "highest": 100.0,
+      "aliases": [],
+      "distinct_from": {},
+      "topic": ""
+    },
+    {
+      "id": "profit",
+      "name": "Profit",
+      "definition": "Profit after tax in a year.",
+      "unit": "USD",
+      "scope": "example",
+      "scale": "plain",
+      "aliases": [],
+      "distinct_from": {},
+      "topic": ""
+    },
+    {
+      "id": "profit_kept",
+      "name": "Profit kept for projects",
+      "definition": "Profit that stays in the chain, as a share of all profit.",
+      "unit": "percent",
+      "scope": "example",
+      "scale": "plain",
+      "lowest": 0.0,
+      "highest": 100.0,
+      "aliases": [],
+      "distinct_from": {},
+      "topic": ""
+    },
+    {
+      "id": "savings",
+      "name": "Savings",
+      "definition": "Money in the bank today.",
+      "unit": "USD million",
+      "scope": "example",
+      "scale": "plain",
+      "lowest": 0.0,
+      "aliases": [],
+      "distinct_from": {},
+      "topic": ""
+    },
+    {
+      "id": "roastery_cost",
+      "name": "Cost of the roastery",
+      "definition": "Building and machines.",
+      "unit": "USD million",
+      "scope": "example",
+      "scale": "plain",
+      "aliases": [],
+      "distinct_from": {},
+      "topic": ""
+    },
+    {
+      "id": "own_money",
+      "name": "Own money by 2032",
+      "definition": "Savings and the profit kept.",
+      "unit": "USD million",
+      "scope": "example",
+      "scale": "plain",
+      "aliases": [],
+      "distinct_from": {},
+      "topic": ""
+    },
+    {
+      "id": "average_money",
+      "name": "Average own money",
+      "definition": "Weighted over all cases.",
+      "unit": "USD million",
+      "scope": "example",
+      "scale": "plain",
+      "aliases": [],
+      "distinct_from": {},
+      "topic": ""
+    },
+    {
+      "id": "money_left",
+      "name": "Money left",
+      "definition": "Own money after paying for the roastery.",
+      "unit": "USD million",
+      "scope": "example",
+      "scale": "plain",
+      "aliases": [],
+      "distinct_from": {},
+      "topic": ""
+    },
+    {
+      "id": "is_enough",
+      "name": "Enough without a loan",
+      "definition": "Yes when own money covers the cost.",
+      "unit": "yes/no",
+      "scope": "example",
+      "scale": "plain",
+      "aliases": [],
+      "distinct_from": {},
+      "topic": ""
+    }
+  ],
+  "claims": [
+    {
+      "basis": "sourced",
+      "reasoning": "Shop count at the end of 2029.",
+      "sources": [
+        {
+          "document": "Coffee Chain annual report 2029 (made up)",
+          "published_on": "2030-01-10"
+        }
+      ],
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-01-15",
+      "metric": "shops",
+      "period": {
+        "start": "2029-01-01",
+        "end": "2029-12-31"
+      },
+      "unit": "shops",
+      "kind": "fact",
+      "value": 100.0,
+      "verified": true
+    },
+    {
+      "basis": "sourced",
+      "reasoning": "Leases are signed for the first two years. After that the pace halves.",
+      "sources": [
+        {
+          "document": "Coffee Chain annual report 2029 (made up)",
+          "published_on": "2030-01-10"
+        }
+      ],
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-01-15",
+      "metric": "shop_growth",
+      "period": [
+        {
+          "start": "2030-01-01",
+          "end": "2030-12-31"
+        },
+        {
+          "start": "2031-01-01",
+          "end": "2031-12-31"
+        },
+        {
+          "start": "2032-01-01",
+          "end": "2032-12-31"
+        }
+      ],
+      "unit": "percent",
+      "kind": "assumption",
+      "fixed_value": [
+        10.0,
+        10.0,
+        5.0
+      ],
+      "driven_by": {}
+    },
+    {
+      "basis": "judgment",
+      "reasoning": "The average shop sold for 1.0 million in 2029, with new shops from 0.8 to 1.2.",
+      "sources": [
+        {
+          "document": "Coffee Chain annual report 2029 (made up)",
+          "published_on": "2030-01-10"
+        }
+      ],
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-01-15",
+      "metric": "sales_per_shop",
+      "period": {
+        "end": "2030-01-15"
+      },
+      "unit": "USD per shop",
+      "kind": "assumption",
+      "low": 800000.0,
+      "middle": 1000000.0,
+      "high": 1200000.0,
+      "driven_by": {
+        "economy": 0.6
+      }
+    },
+    {
+      "basis": "judgment",
+      "reasoning": "Bean prices can hurt more than they can help, so the range leans down.",
+      "sources": [],
+      "why_no_source": "The report doesn't say what moves the margin.",
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-01-15",
+      "metric": "margin",
+      "period": {
+        "end": "2030-01-15"
+      },
+      "unit": "percent",
+      "kind": "assumption",
+      "low": 6.0,
+      "middle": 10.0,
+      "high": 12.0,
+      "driven_by": {
+        "economy": 0.6
+      }
+    },
+    {
+      "basis": "method_default",
+      "reasoning": "The owners take the other half. That is their rule for every project.",
+      "sources": [
+        {
+          "document": "The owners' rules for new projects (made up)"
+        }
+      ],
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-01-15",
+      "metric": "profit_kept",
+      "period": {
+        "end": "2030-01-15"
+      },
+      "unit": "percent",
+      "kind": "assumption",
+      "fixed_value": 50.0,
+      "driven_by": {}
+    },
+    {
+      "basis": "sourced",
+      "reasoning": "Money in the bank, on the report's first page.",
+      "sources": [
+        {
+          "document": "Coffee Chain annual report 2029 (made up)",
+          "published_on": "2030-01-10"
+        }
+      ],
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-01-15",
+      "metric": "savings",
+      "period": {
+        "end": "2030-01-15"
+      },
+      "unit": "USD million",
+      "kind": "fact",
+      "value": 4.0,
+      "verified": true
+    },
+    {
+      "basis": "sourced",
+      "reasoning": "The builder's fixed price, machines included.",
+      "sources": [
+        {
+          "url": "https://example.com/quote",
+          "published_on": "2030-01-15"
+        }
+      ],
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-01-15",
+      "metric": "roastery_cost",
+      "period": {
+        "end": "2030-01-15"
+      },
+      "unit": "USD million",
+      "kind": "fact",
+      "value": 21.0,
+      "verified": true
+    },
+    {
+      "basis": "method_default",
+      "reasoning": "Last year's shops plus growth.",
+      "sources": [
+        {
+          "document": "The owners' rules for new projects (made up)"
+        }
+      ],
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-01-15",
+      "metric": "shops",
+      "period": [
+        {
+          "start": "2030-01-01",
+          "end": "2030-12-31"
+        },
+        {
+          "start": "2031-01-01",
+          "end": "2031-12-31"
+        },
+        {
+          "start": "2032-01-01",
+          "end": "2032-12-31"
+        }
+      ],
+      "unit": "shops",
+      "kind": "forecast",
+      "formula": "shops[t-1] * (1 + shop_growth[t])",
+      "observable": true
+    },
+    {
+      "basis": "method_default",
+      "reasoning": "Shops times sales per shop.",
+      "sources": [
+        {
+          "document": "The owners' rules for new projects (made up)"
+        }
+      ],
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-01-15",
+      "metric": "sales",
+      "period": [
+        {
+          "start": "2030-01-01",
+          "end": "2030-12-31"
+        },
+        {
+          "start": "2031-01-01",
+          "end": "2031-12-31"
+        },
+        {
+          "start": "2032-01-01",
+          "end": "2032-12-31"
+        }
+      ],
+      "unit": "USD",
+      "kind": "forecast",
+      "formula": "shops[t] * sales_per_shop",
+      "observable": true
+    },
+    {
+      "basis": "method_default",
+      "reasoning": "The share of sales that is left.",
+      "sources": [
+        {
+          "document": "The owners' rules for new projects (made up)"
+        }
+      ],
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-01-15",
+      "metric": "profit",
+      "period": [
+        {
+          "start": "2030-01-01",
+          "end": "2030-12-31"
+        },
+        {
+          "start": "2031-01-01",
+          "end": "2031-12-31"
+        },
+        {
+          "start": "2032-01-01",
+          "end": "2032-12-31"
+        }
+      ],
+      "unit": "USD",
+      "kind": "forecast",
+      "formula": "sales[t] * margin",
+      "observable": true
+    },
+    {
+      "basis": "method_default",
+      "reasoning": "What is in the bank, plus the profit kept from 2030 to 2032.",
+      "sources": [
+        {
+          "document": "The owners' rules for new projects (made up)"
+        }
+      ],
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-01-15",
+      "metric": "own_money",
+      "period": {
+        "end": "2030-01-15"
+      },
+      "unit": "USD million",
+      "kind": "forecast",
+      "formula": "savings + sum(profit[1..3]) * profit_kept",
+      "observable": false
+    },
+    {
+      "basis": "method_default",
+      "reasoning": "Each case counts for its weight.",
+      "sources": [
+        {
+          "document": "The owners' rules for new projects (made up)"
+        }
+      ],
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-01-15",
+      "metric": "average_money",
+      "period": {
+        "end": "2030-01-15"
+      },
+      "unit": "USD million",
+      "kind": "forecast",
+      "formula": "across_cases(own_money)",
+      "observable": false
+    },
+    {
+      "basis": "method_default",
+      "reasoning": "What the chain has, less what the roastery costs.",
+      "sources": [
+        {
+          "document": "The owners' rules for new projects (made up)"
+        }
+      ],
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-01-15",
+      "metric": "money_left",
+      "period": {
+        "end": "2030-01-15"
+      },
+      "unit": "USD million",
+      "kind": "forecast",
+      "formula": "average_money - roastery_cost",
+      "observable": false
+    },
+    {
+      "basis": "method_default",
+      "reasoning": "Over all draws, this is the chance that the chain needs no loan.",
+      "sources": [
+        {
+          "document": "The owners' rules for new projects (made up)"
+        }
+      ],
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-01-15",
+      "metric": "is_enough",
+      "period": {
+        "end": "2030-01-15"
+      },
+      "unit": "yes/no",
+      "kind": "forecast",
+      "formula": "if(own_money >= roastery_cost, 1, 0)",
+      "observable": false
+    }
+  ],
+  "causes": [
+    {
+      "id": "economy",
+      "name": "The economy",
+      "definition": "How much people spend on small treats."
+    }
+  ],
+  "cause_links": [],
+  "events": [
+    {
+      "basis": "judgment",
+      "reasoning": "It has opened in two of five comparable cities.",
+      "sources": [],
+      "why_no_source": "A count from the example.",
+      "set_by": {
+        "kind": "person",
+        "name": "Example owner"
+      },
+      "set_on": "2030-01-15",
+      "id": "rival_enters",
+      "name": "A rival opens nearby",
+      "question": "Does a national chain open in the home city by the end of 2030?",
+      "probability": 0.4,
+      "resolves_on": "2030-12-31"
+    }
+  ],
+  "cases": [
+    {
+      "basis": "judgment",
+      "reasoning": "Sales per shop stay where they are.",
+      "sources": [
+        {
+          "document": "Coffee Chain annual report 2029 (made up)",
+          "published_on": "2030-01-10"
+        }
+      ],
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-01-15",
+      "id": "no_rival",
+      "name": "Business as usual",
+      "weight": {
+        "event": "rival_enters",
+        "if_yes": 0.2,
+        "if_no": 0.9
+      },
+      "changes": []
+    },
+    {
+      "basis": "judgment",
+      "reasoning": "A rival nearby forces lower prices.",
+      "sources": [
+        {
+          "document": "Coffee Chain annual report 2029 (made up)",
+          "published_on": "2030-01-10"
+        }
+      ],
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-01-15",
+      "id": "price_war",
+      "name": "Price war",
+      "weight": {
+        "event": "rival_enters",
+        "if_yes": 0.8,
+        "if_no": 0.1
+      },
+      "changes": [
+        {
+          "metric": "margin",
+          "middle": 7.0,
+          "reasoning": "Prices fall by about 3% of sales."
+        }
+      ]
+    }
+  ],
+  "settlements": [],
+  "decision": {
+    "metric": "money_left",
+    "above": 0.0,
+    "meaning": "Above zero, the chain can pay for the roastery with its own money by 2032.",
+    "answer_if_above": "No loan needed",
+    "answer_if_not_above": "The chain needs a loan"
+  },
+  "view": {
+    "blocks": [
+      {
+        "id": "growth",
+        "label": "Growth",
+        "metrics": [
+          "shop_growth",
+          "shops"
+        ],
+        "open": false
+      },
+      {
+        "id": "economics",
+        "label": "What a shop earns",
+        "metrics": [
+          "sales_per_shop",
+          "margin"
+        ],
+        "open": false
+      },
+      {
+        "id": "results",
+        "label": "Sales and profit",
+        "metrics": [
+          "sales",
+          "profit"
+        ],
+        "open": false
+      },
+      {
+        "id": "money",
+        "label": "The chain's own money",
+        "metrics": [
+          "savings",
+          "profit_kept",
+          "own_money"
+        ],
+        "open": false
+      },
+      {
+        "id": "answer",
+        "label": "Is it enough for the roastery?",
+        "metrics": [
+          "roastery_cost",
+          "average_money",
+          "is_enough",
+          "money_left"
+        ],
+        "open": true
+      }
+    ],
+    "cases_show": "own_money"
+  }
+}

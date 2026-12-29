@@ -1,0 +1,534 @@
+{
+  "title": "A rain tank for the school garden (made-up example)",
+  "as_of": "2030-05-31",
+  "timeline": {
+    "first_index": 0,
+    "periods": [
+      {
+        "start": "2030-05-25",
+        "end": "2030-05-31"
+      },
+      {
+        "start": "2030-06-01",
+        "end": "2030-06-07"
+      },
+      {
+        "start": "2030-06-08",
+        "end": "2030-06-14"
+      },
+      {
+        "start": "2030-06-15",
+        "end": "2030-06-21"
+      },
+      {
+        "start": "2030-06-22",
+        "end": "2030-06-28"
+      },
+      {
+        "start": "2030-06-29",
+        "end": "2030-07-05"
+      },
+      {
+        "start": "2030-07-06",
+        "end": "2030-07-12"
+      },
+      {
+        "start": "2030-07-13",
+        "end": "2030-07-19"
+      },
+      {
+        "start": "2030-07-20",
+        "end": "2030-07-26"
+      }
+    ]
+  },
+  "metrics": [
+    {
+      "id": "roof",
+      "name": "Roof",
+      "unit": "m^2",
+      "scope": "garden",
+      "definition": "The part of the roof that drains into the tank."
+    },
+    {
+      "id": "rain",
+      "name": "Rain in a week",
+      "unit": "mm",
+      "scope": "garden",
+      "scale": "positive",
+      "definition": "Rain that falls on the garden in one week."
+    },
+    {
+      "id": "caught",
+      "name": "Rain caught",
+      "unit": "percent",
+      "scope": "garden",
+      "scale": "share",
+      "definition": "Rain on the roof that reaches the tank, and doesn't splash away."
+    },
+    {
+      "id": "litres_per_mm",
+      "name": "Litres from a millimetre",
+      "unit": "litres per m^2 mm",
+      "scope": "garden",
+      "definition": "One millimetre of rain on one square metre."
+    },
+    {
+      "id": "beds",
+      "name": "Beds",
+      "unit": "beds",
+      "scope": "garden",
+      "definition": "Beds that need water."
+    },
+    {
+      "id": "water_per_bed",
+      "name": "Water for a bed",
+      "unit": "litres per bed",
+      "scope": "garden",
+      "scale": "positive",
+      "definition": "Water for one bed in one week."
+    },
+    {
+      "id": "tank",
+      "name": "Size of the tank",
+      "unit": "litres",
+      "scope": "garden",
+      "definition": "What the tank can hold."
+    },
+    {
+      "id": "level",
+      "name": "Water in the tank",
+      "unit": "litres",
+      "scope": "garden",
+      "definition": "Water left at the end of the week. Below zero, water was missing."
+    },
+    {
+      "id": "lowest_level",
+      "name": "Lowest level",
+      "unit": "litres",
+      "scope": "garden",
+      "definition": "The lowest level at the end of any of the eight weeks."
+    },
+    {
+      "id": "lasts",
+      "name": "It lasts",
+      "unit": "yes/no",
+      "scope": "garden",
+      "definition": "Yes when the tank never runs dry."
+    }
+  ],
+  "claims": [
+    {
+      "kind": "fact",
+      "metric": "roof",
+      "period": {
+        "end": "2030-05-31"
+      },
+      "unit": "m^2",
+      "value": 60,
+      "verified": true,
+      "basis": "sourced",
+      "reasoning": "Measured with a tape.",
+      "sources": [
+        {
+          "document": "Drawing of the school roof",
+          "published_on": "2030-05-31"
+        }
+      ],
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-05-31"
+    },
+    {
+      "kind": "fact",
+      "metric": "tank",
+      "period": {
+        "end": "2030-05-31"
+      },
+      "unit": "litres",
+      "value": 5000,
+      "verified": true,
+      "basis": "sourced",
+      "reasoning": "Printed on the tank.",
+      "sources": [
+        {
+          "document": "Manual of the tank",
+          "published_on": "2030-05-31"
+        }
+      ],
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-05-31"
+    },
+    {
+      "kind": "fact",
+      "metric": "beds",
+      "period": {
+        "end": "2030-05-31"
+      },
+      "unit": "beds",
+      "value": 12,
+      "verified": true,
+      "basis": "sourced",
+      "reasoning": "Counted.",
+      "sources": [
+        {
+          "document": "List of the garden club",
+          "published_on": "2030-05-31"
+        }
+      ],
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-05-31"
+    },
+    {
+      "kind": "fact",
+      "metric": "level",
+      "period": {
+        "start": "2030-05-25",
+        "end": "2030-05-31"
+      },
+      "unit": "litres",
+      "value": 5000,
+      "verified": true,
+      "basis": "sourced",
+      "reasoning": "The tank is full at the start of the summer.",
+      "sources": [
+        {
+          "document": "Photo of the water gauge",
+          "published_on": "2030-05-31"
+        }
+      ],
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-05-31"
+    },
+    {
+      "kind": "assumption",
+      "metric": "litres_per_mm",
+      "period": {
+        "end": "2030-05-31"
+      },
+      "unit": "litres per m^2 mm",
+      "fixed_value": 1,
+      "basis": "method_default",
+      "reasoning": "A layer of 1 mm on 1 square metre is exactly 1 litre.",
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-05-31",
+      "sources": [
+        {
+          "document": "Definition of the litre: a thousandth of a cubic metre"
+        }
+      ]
+    },
+    {
+      "kind": "assumption",
+      "metric": "caught",
+      "period": {
+        "end": "2030-05-31"
+      },
+      "unit": "percent",
+      "low": 70,
+      "middle": 80,
+      "high": 90,
+      "basis": "judgment",
+      "reasoning": "The gutter is old, and heavy rain runs over it.",
+      "why_no_source": "Nobody measured it.",
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-05-31"
+    },
+    {
+      "kind": "assumption",
+      "metric": "water_per_bed",
+      "period": {
+        "end": "2030-05-31"
+      },
+      "unit": "litres per bed",
+      "low": 40,
+      "middle": 55,
+      "high": 75,
+      "basis": "judgment",
+      "reasoning": "The garden club uses about five watering cans for a bed.",
+      "why_no_source": "Own count in one week in May.",
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-05-31"
+    },
+    {
+      "kind": "assumption",
+      "id": "rain_week_1",
+      "metric": "rain",
+      "period": {
+        "start": "2030-06-01",
+        "end": "2030-06-07"
+      },
+      "unit": "mm",
+      "low": 1,
+      "middle": 9,
+      "high": 22,
+      "basis": "judgment",
+      "reasoning": "Most summer weeks bring a little rain, and some almost none.",
+      "why_no_source": "The numbers are made up. Use the nearest weather station.",
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-05-31"
+    },
+    {
+      "kind": "assumption",
+      "id": "rain_week_2",
+      "metric": "rain",
+      "period": {
+        "start": "2030-06-08",
+        "end": "2030-06-14"
+      },
+      "unit": "mm",
+      "low": 1,
+      "middle": 9,
+      "high": 22,
+      "basis": "judgment",
+      "reasoning": "Most summer weeks bring a little rain, and some almost none.",
+      "why_no_source": "The numbers are made up. Use the nearest weather station.",
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-05-31"
+    },
+    {
+      "kind": "assumption",
+      "id": "rain_week_3",
+      "metric": "rain",
+      "period": {
+        "start": "2030-06-15",
+        "end": "2030-06-21"
+      },
+      "unit": "mm",
+      "low": 1,
+      "middle": 9,
+      "high": 22,
+      "basis": "judgment",
+      "reasoning": "Most summer weeks bring a little rain, and some almost none.",
+      "why_no_source": "The numbers are made up. Use the nearest weather station.",
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-05-31"
+    },
+    {
+      "kind": "assumption",
+      "id": "rain_week_4",
+      "metric": "rain",
+      "period": {
+        "start": "2030-06-22",
+        "end": "2030-06-28"
+      },
+      "unit": "mm",
+      "low": 1,
+      "middle": 9,
+      "high": 22,
+      "basis": "judgment",
+      "reasoning": "Most summer weeks bring a little rain, and some almost none.",
+      "why_no_source": "The numbers are made up. Use the nearest weather station.",
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-05-31"
+    },
+    {
+      "kind": "assumption",
+      "id": "rain_week_5",
+      "metric": "rain",
+      "period": {
+        "start": "2030-06-29",
+        "end": "2030-07-05"
+      },
+      "unit": "mm",
+      "low": 1,
+      "middle": 9,
+      "high": 22,
+      "basis": "judgment",
+      "reasoning": "Most summer weeks bring a little rain, and some almost none.",
+      "why_no_source": "The numbers are made up. Use the nearest weather station.",
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-05-31"
+    },
+    {
+      "kind": "assumption",
+      "id": "rain_week_6",
+      "metric": "rain",
+      "period": {
+        "start": "2030-07-06",
+        "end": "2030-07-12"
+      },
+      "unit": "mm",
+      "low": 1,
+      "middle": 9,
+      "high": 22,
+      "basis": "judgment",
+      "reasoning": "Most summer weeks bring a little rain, and some almost none.",
+      "why_no_source": "The numbers are made up. Use the nearest weather station.",
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-05-31"
+    },
+    {
+      "kind": "assumption",
+      "id": "rain_week_7",
+      "metric": "rain",
+      "period": {
+        "start": "2030-07-13",
+        "end": "2030-07-19"
+      },
+      "unit": "mm",
+      "low": 1,
+      "middle": 9,
+      "high": 22,
+      "basis": "judgment",
+      "reasoning": "Most summer weeks bring a little rain, and some almost none.",
+      "why_no_source": "The numbers are made up. Use the nearest weather station.",
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-05-31"
+    },
+    {
+      "kind": "assumption",
+      "id": "rain_week_8",
+      "metric": "rain",
+      "period": {
+        "start": "2030-07-20",
+        "end": "2030-07-26"
+      },
+      "unit": "mm",
+      "low": 1,
+      "middle": 9,
+      "high": 22,
+      "basis": "judgment",
+      "reasoning": "Most summer weeks bring a little rain, and some almost none.",
+      "why_no_source": "The numbers are made up. Use the nearest weather station.",
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-05-31"
+    },
+    {
+      "kind": "forecast",
+      "metric": "level",
+      "period": [
+        {
+          "start": "2030-06-01",
+          "end": "2030-06-07"
+        },
+        {
+          "start": "2030-06-08",
+          "end": "2030-06-14"
+        },
+        {
+          "start": "2030-06-15",
+          "end": "2030-06-21"
+        },
+        {
+          "start": "2030-06-22",
+          "end": "2030-06-28"
+        },
+        {
+          "start": "2030-06-29",
+          "end": "2030-07-05"
+        },
+        {
+          "start": "2030-07-06",
+          "end": "2030-07-12"
+        },
+        {
+          "start": "2030-07-13",
+          "end": "2030-07-19"
+        },
+        {
+          "start": "2030-07-20",
+          "end": "2030-07-26"
+        }
+      ],
+      "unit": "litres",
+      "formula": "min(level[t-1] + roof * rain[t] * litres_per_mm * caught - beds * water_per_bed, tank)",
+      "observable": true,
+      "basis": "judgment",
+      "reasoning": "What was left, plus the rain, less the watering. A full tank runs over.",
+      "why_no_source": "It follows from the other numbers.",
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-05-31"
+    },
+    {
+      "kind": "forecast",
+      "metric": "lowest_level",
+      "period": {
+        "end": "2030-05-31"
+      },
+      "unit": "litres",
+      "formula": "min(level[1], level[2], level[3], level[4], level[5], level[6], level[7], level[8])",
+      "observable": true,
+      "basis": "judgment",
+      "reasoning": "The driest week decides.",
+      "why_no_source": "It follows from the other numbers.",
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-05-31"
+    },
+    {
+      "kind": "forecast",
+      "metric": "lasts",
+      "period": {
+        "end": "2030-05-31"
+      },
+      "unit": "yes/no",
+      "formula": "if(lowest_level > 0, 1, 0)",
+      "observable": true,
+      "basis": "judgment",
+      "reasoning": "Over all draws, this is the chance that the tank lasts.",
+      "why_no_source": "It follows from the other numbers.",
+      "set_by": {
+        "kind": "agent",
+        "name": "example-agent"
+      },
+      "set_on": "2030-05-31"
+    }
+  ],
+  "decision": {
+    "metric": "lowest_level",
+    "above": 0,
+    "meaning": "Above zero, the tank never runs dry.",
+    "answer_if_above": "The tank lasts all summer",
+    "answer_if_not_above": "The tank runs dry"
+  }
+}
