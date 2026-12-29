@@ -6,22 +6,45 @@ build-backend = "maturin"
 name = "claimgraph"
 description = "Build models from first principles, where every number has a reason"
 readme = "README.md"
-license = "MIT AND OFL-1.1"  # the font Inter has the second one
-license-files = ["LICENSE", "crates/python/fonts/OFL.txt"]
+# Claimgraph is MIT. The font Inter has the second one, and the Rust libraries inside have the others.
+license = "MIT AND OFL-1.1 AND BSD-2-Clause AND BSD-3-Clause AND Zlib AND Unicode-3.0"
+license-files = [
+    "LICENSE",
+    "crates/python/fonts/OFL.txt",
+    "crates/python/THIRD-PARTY-LICENSES.txt",
+]
+authors = [{ name = "jperod" }]
 requires-python = ">=3.12"
 dependencies = ["pydantic>=2.11,<3"]
 dynamic = ["version"]
 keywords = ["first principles", "forecasting", "monte carlo", "uncertainty", "decisions", "ai agents"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Rust",
+    "Topic :: Scientific/Engineering",
+]
 
 [project.urls]
 Repository = "https://github.com/jperod/claimgraph"
+Documentation = "https://github.com/jperod/claimgraph#readme"
+Changelog = "https://github.com/jperod/claimgraph/blob/main/CHANGELOG.md"
 Roadmap = "https://github.com/jperod/claimgraph/blob/main/ROADMAP.md"
+Issues = "https://github.com/jperod/claimgraph/issues"
 
 [project.scripts]
 claimgraph = "claimgraph.cli:main"
 
 [dependency-groups]
 dev = ["playwright>=1.50", "pytest>=9", "ruff>=0.15.12", "wasmtime>=40"]
+# Builds the packages for PyPI. Zig links the Linux package, so that it also runs on older systems.
+release = ["maturin==1.16.0", "ziglang==0.17.1; sys_platform == 'linux'"]
 
 [tool.maturin]
 manifest-path = "crates/python/Cargo.toml"
@@ -31,6 +54,10 @@ strip = true
 # Without this, the source package leaves out the crate for the page, and can't be built.
 sdist-generator = "git"
 exclude = [{ path = "examples/*.html", format = "sdist" }]
+
+[tool.maturin.sbom]
+# This list of parts would name the folders of the computer that builds the package.
+rust = false
 
 [tool.uv]
 # Rebuild when the Rust code changes, not only when this file does.

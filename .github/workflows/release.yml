@@ -1,0 +1,132 @@
+name: release
+
+# Publishing a release on GitHub builds the packages, tests them and sends them to PyPI.
+# Started by hand, it is a rehearsal: everything except the upload.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  # Without this, the compiled core names the folders of the computer that built it.
+  CARGO_PROFILE_RELEASE_TRIM_PATHS: object
+  # Empty in a rehearsal.
+  TAG: ${{ github.event.release.tag_name }}
+
+jobs:
+  package:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: linux-x86_64
+            system: ubuntu-latest
+            options: --zig --compatibility manylinux2014
+          - name: linux-arm64
+            system: ubuntu-24.04-arm
+            options: --zig --compatibility manylinux2014
+          - name: macos-arm64
+            system: macos-latest
+          - name: macos-x86_64
+            system: macos-15-intel
+          - name: windows-x86_64
+            system: windows-latest
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 30
+    steps:
+      # Actions are fixed to one commit, because a tag can be moved to other code.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+
+      - name: Install the Rust toolchain named in rust-toolchain.toml
+        run: rustup toolchain install
+
+      - name: Build
+        run: uv run --locked --only-group release maturin build --release --locked --out dist ${{ matrix.options }}
+
+      - name: Check the version, the licenses and that no folder is named
+        run: uv run --no-project --python 3.12 release/check.py dist/* ${TAG:+--tag "$TAG"}
+
+      - name: Install the finished package, and run all tests with it
+        env:
+          # GitHub has no Chrome for Linux on ARM. With an empty CI, the tests that need it are skipped.
+          CI: ${{ matrix.name != 'linux-arm64' && 'true' || '' }}
+        run: |
+          uv export --quiet --locked --only-group dev --output-file dev.txt
+          for python in 3.12 3.14; do
+            uv run --isolated --no-project --python $python --with dist/*.whl --with-requirements dev.txt pytest
+          done
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package-${{ matrix.name }}
+          path: dist/*
+          if-no-files-found: error
+
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+
+      - name: Install the Rust toolchain named in rust-toolchain.toml
+        run: rustup toolchain install
+
+      - name: Build
+        run: uv run --locked --only-group release maturin sdist --out dist
+
+      - name: Check the version, the licenses and that no folder is named
+        run: uv run --no-project --python 3.12 release/check.py dist/* ${TAG:+--tag "$TAG"}
+
+      - name: Compile it as a user would, and run the example
+        run: uv run --isolated --no-project --python 3.12 --with dist/*.tar.gz claimgraph calculate examples/cafe.json
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package-source
+          path: dist/*
+          if-no-files-found: error
+
+  publish:
+    needs: [package, source]
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: pypi
+      url: https://pypi.org/project/claimgraph/
+    permissions:
+      # PyPI checks that the upload comes from this workflow, so no password is stored anywhere.
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: package-*
+          path: dist
+          merge-multiple: true
+
+      - name: Five systems and the source
+        run: |
+          packages=(dist/*)
+          test ${#packages[@]} -eq 6
+
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
