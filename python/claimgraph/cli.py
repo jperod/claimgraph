@@ -1,6 +1,7 @@
 """Command line: check, calculate, draw and publish a graph stored as JSON."""
 
 import argparse
+import io
 import json
 import sys
 from collections.abc import Callable
@@ -13,6 +14,10 @@ from claimgraph.record import Record
 
 
 def main(arguments: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        # On Windows a pipe has an old character set, and printing would stop at a letter it lacks.
+        if isinstance(stream, io.TextIOWrapper) and not stream.isatty():
+            stream.reconfigure(encoding="utf-8")
     options = _parser().parse_args(arguments)
     try:
         return options.run(options)

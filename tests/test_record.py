@@ -1,8 +1,11 @@
 """Saved files: they belong together, show edits, and stay fixed once published."""
 
 import json
+import os
 import re
 import struct
+import subprocess
+import sys
 import zlib
 from hashlib import sha256
 from pathlib import Path
@@ -11,6 +14,7 @@ import pytest
 
 from claimgraph import Graph, Record, engine
 from claimgraph.cli import main
+from conftest import entry
 
 
 @pytest.fixture(scope="module")
@@ -21,7 +25,7 @@ def record(coffee) -> Record:
 @pytest.fixture
 def graph_file(tmp_path, coffee):
     path = tmp_path / "graph.json"
-    path.write_text(json.dumps(coffee.to_json()))
+    path.write_text(json.dumps(coffee.to_json()), encoding="utf-8")
     return path
 
 
@@ -55,7 +59,7 @@ def test_a_record_survives_a_round_trip(tmp_path, record):
     assert width > 1000
     assert (
         "<title>Coffee Chain: a roastery without a loan? (made-up example)</title>"
-        in files.page.read_text()
+        in files.page.read_text(encoding="utf-8")
     )
 
 
@@ -71,24 +75,26 @@ def test_without_a_view_every_topic_becomes_a_block(data):
 
 def test_an_edited_record_is_refused(tmp_path, record):
     path = record.save(tmp_path / "coffee").record
-    path.write_text(path.read_text().replace('"value": 21.0', '"value": 12.5'))
+    path.write_text(
+        path.read_text(encoding="utf-8").replace('"value": 21.0', '"value": 12.5'), encoding="utf-8"
+    )
     with pytest.raises(ValueError, match="changed after it was written"):
         Record.load(path)
 
 
 def test_a_model_is_not_overwritten_by_its_own_record(graph_file, record):
-    model = graph_file.read_text()
+    model = graph_file.read_text(encoding="utf-8")
     with pytest.raises(FileExistsError, match="choose another output name"):
         record.save(graph_file.with_suffix(""))
-    assert graph_file.read_text() == model
+    assert graph_file.read_text(encoding="utf-8") == model
 
 
 def test_a_page_of_somebody_else_is_not_overwritten(tmp_path, record):
     mine = tmp_path / "report.html"
-    mine.write_text("my own page")
+    mine.write_text("my own page", encoding="utf-8")
     with pytest.raises(FileExistsError, match=r"report\.html exist without a record"):
         record.save(tmp_path / "report")
-    assert mine.read_text() == "my own page"
+    assert mine.read_text(encoding="utf-8") == "my own page"
 
 
 def test_a_huge_picture_gets_smaller():
@@ -125,9 +131,9 @@ def test_command_line_checks_calculates_and_publishes(graph_file, tmp_path, caps
 
 def test_command_line_cannot_publish_a_template(graph_file, tmp_path, capsys):
     """It doesn't have the template, so it can't see an edited formula. A draft says what it is."""
-    data = json.loads(graph_file.read_text())
+    data = json.loads(graph_file.read_text(encoding="utf-8"))
     data["template"] = {"name": "coffee-method", "sha256": "0" * 64}
-    graph_file.write_text(json.dumps(data))
+    graph_file.write_text(json.dumps(data), encoding="utf-8")
     options = [str(graph_file), "--draws", "10", "--output", str(tmp_path / "coffee")]
     assert main(["publish", *options]) == 1
     assert "built with the template 'coffee-method'" in capsys.readouterr().err
@@ -144,9 +150,23 @@ def test_command_line_cannot_publish_a_template(graph_file, tmp_path, capsys):
 )
 def test_command_line_explains_a_broken_file(tmp_path, capsys, content, wanted):
     path = tmp_path / "broken.json"
-    path.write_text(content)
+    path.write_text(content, encoding="utf-8")
     assert main(["check", str(path)]) == 1
     assert wanted in capsys.readouterr().err
+
+
+def test_command_line_prints_every_letter_into_a_pipe(tmp_path, data):
+    """On Windows a pipe starts with an old character set, which has no letters for this name."""
+    entry(data["metrics"], "margin")["name"] = "Łódź ≥ 東京"
+    path = tmp_path / "graph.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    done = subprocess.run(
+        [sys.executable, "-m", "claimgraph.cli", "calculate", str(path), "--draws", "10"],
+        env=os.environ | {"PYTHONIOENCODING": "cp1252"},
+        capture_output=True,
+    )
+    assert done.returncode == 0, done.stderr
+    assert "Łódź ≥ 東京" in done.stdout.decode("utf-8")
 
 
 def test_command_line_refuses_a_seed_that_the_page_would_round(graph_file, capsys):
@@ -157,8 +177,8 @@ def test_command_line_refuses_a_seed_that_the_page_would_round(graph_file, capsy
 
 
 def test_command_line_explains_a_rejection(graph_file, capsys):
-    data = json.loads(graph_file.read_text())
+    data = json.loads(graph_file.read_text(encoding="utf-8"))
     data["claims"][0].pop("reasoning")
-    graph_file.write_text(json.dumps(data))
+    graph_file.write_text(json.dumps(data), encoding="utf-8")
     assert main(["check", str(graph_file)]) == 1
     assert "[missing_field] shops: 'reasoning' is missing" in capsys.readouterr().err

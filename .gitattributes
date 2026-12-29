@@ -1,2 +1,4 @@
+# The same line ends on every system, so that packages built on Windows hold the same files.
+* text=auto eol=lf
 # A written page: not part of the source, and too long to compare line by line.
 examples/*.html linguist-generated -diff
