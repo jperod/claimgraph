@@ -35,6 +35,11 @@ jobs:
           uv run --locked ruff check
           uv run --locked pytest
 
+      - name: The licenses of the Rust libraries are current
+        run: |
+          uv run --no-project --python 3.12 release/licenses.py
+          git diff --exit-code -- crates/python/THIRD-PARTY-LICENSES.txt
+
       - name: The source package can be built
         run: uv build --python 3.12
 
