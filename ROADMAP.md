@@ -24,8 +24,6 @@ A fresh AI agent used Claimgraph with only these documents, and asked for:
 
 ## Easier to start
 
-- [ ] Ready-made packages for Linux, macOS and Windows, so that users don't need Rust. They have to include the
-      license texts of the Rust libraries inside, and must not name the folders of the computer that built them
 - [ ] A tutorial for people: "sales grow 10%" becomes shops × customers × price, in about ten steps
 - [ ] How to read a result: what is fact, what is guess, and what could change the answer
 - [ ] A story: a model in which every number had a source, and the answer was still wrong

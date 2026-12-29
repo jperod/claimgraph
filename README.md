@@ -6,26 +6,32 @@ Most models end as one number, and nobody remembers which parts were facts and w
 whole chain. It refuses numbers without a reason, carries the uncertainty through to the answer, and shows what would
 have to be wrong for the answer to change.
 
-![Can a made-up coffee chain build its own roastery without a loan? From the facts to the answer](examples/coffee_chain.png)
+![Can a made-up coffee chain build its own roastery without a loan? From the facts to the answer](https://raw.githubusercontent.com/jperod/claimgraph/main/examples/coffee_chain.png)
 
-This is the start of a page that works offline. [Download the page](examples/coffee_chain.html), open it, click a block and change
-a number.
+This is the start of a page that works offline.
+[Download the page](https://github.com/jperod/claimgraph/blob/main/examples/coffee_chain.html), open it, click a block
+and change a number.
 
 > **This is an early preview.** The calculations are tested, but the file format can still change. See
 > [Status](#status).
 
 ## Try it
 
-You need [git](https://git-scm.com/), a recent [uv](https://docs.astral.sh/uv/) and [Rust](https://rustup.rs/). The first
-run compiles the core, which takes a minute or two.
+You need Python 3.12 or newer, on Linux, macOS or Windows:
 
 ```bash
-git clone https://github.com/jperod/claimgraph
-cd claimgraph
-uv run claimgraph calculate examples/cafe.json
+pip install claimgraph
 ```
 
-Does a new café earn its rent back? The numbers are made up:
+In a project with [uv](https://docs.astral.sh/uv/), use `uv add claimgraph` instead. Then download
+[cafe.json](https://github.com/jperod/claimgraph/blob/main/examples/cafe.json), which asks if a new café earns its rent
+back. The numbers are made up:
+
+```bash
+claimgraph calculate cafe.json
+```
+
+It prints:
 
 ```text
 The café earns its rent. Left after rent: $9,629
@@ -41,22 +47,21 @@ With every number at its middle, the café earns its rent. But the range says th
 higher running costs or too few customers is enough for that. Those are the two numbers to check first.
 
 ```bash
-uv run claimgraph draw examples/cafe.json --output examples/output/cafe
+claimgraph draw cafe.json --output result
 ```
 
 This writes a picture, a JSON record, and a page that works offline. Open the page, click a block, change a number, and
 the answer recalculates.
 
-To use it in a project of your own, with Python 3.12 or newer: `uv add git+https://github.com/jperod/claimgraph`
-
 ## For people and for agents
 
-People choose the question, judge the evidence and make the decision. AI agents do the legwork: they search sources, fill
-in entries and attack the result. Both work on the same file, and the calculation is ordinary code, so neither can
+People choose the question, judge the evidence and make the decision. AI agents do the legwork: they search sources,
+fill in entries and attack the result. Both work on the same file, and the calculation is ordinary code, so neither can
 change how it is done. The same graph and seed always give the same numbers.
 
 - **People:** start with [Try it](#try-it).
-- **Agents:** read [the guide for agents](docs/for-agents.md). It has the rules, the order of work and a complete example.
+- **Agents:** read [the guide for agents](https://github.com/jperod/claimgraph/blob/main/docs/for-agents.md). It has the
+  rules, the order of work and a complete example.
 
 ## What to use it for
 
@@ -236,42 +241,53 @@ Record.of(graph).save("profit")  # profit.json, profit.html and profit.png
 
 All of them are made up:
 
-- **[The café](examples/cafe.json):** does it earn its rent? The smallest one.
-- **[The rain tank](examples/rain_tank.json):** does it water the school garden all summer? It counts in weeks, and has nothing
-  to do with money.
-- **[The coffee chain](examples/coffee_chain.py):** can it build its own roastery without a loan? With years, cases, an event
-  and a layout. Its [finished page](examples/coffee_chain.html) is there too: download it and open it in your browser.
+- **[The café](https://github.com/jperod/claimgraph/blob/main/examples/cafe.json):** does it earn its rent? The smallest
+  one.
+- **[The rain tank](https://github.com/jperod/claimgraph/blob/main/examples/rain_tank.json):** does it water the school
+  garden all summer? It counts in weeks, and has nothing to do with money.
+- **[The coffee chain](https://github.com/jperod/claimgraph/blob/main/examples/coffee_chain.py):** can it build its own
+  roastery without a loan? With years, cases, an event and a layout. Its
+  [finished page](https://github.com/jperod/claimgraph/blob/main/examples/coffee_chain.html) is there too: download it
+  and open it in your browser.
 
 ## What it refuses
 
 A graph with any of these problems gives no result, because a number with a hole beneath it looks as solid as one
 without. Every message names the object, the problem and the fix, so an agent can correct itself.
 
-- **Weak entries:** no reasoning, no source and no explanation why, or a fact or source from after the date of the question.
-- **Numbers that can't be right:** a range out of order, a percentage outside the limits of its metric, a forecast typed in by hand.
+- **Weak entries:** no reasoning, no source and no explanation why, or a fact or source from after the date of the
+  question.
+- **Numbers that can't be right:** a range out of order, a percentage outside the limits of its metric, a forecast typed
+  in by hand.
 - **Broken logic:** a missing input, a loop, dollars added to shops, a division by zero, case weights that don't add up
   to 100%.
 - **Contradictions:** two beliefs about the same number, or two metrics whose names have the same words.
 
-These checks prove that a reason exists, not that it is a good one. That is why the page starts with
-the assumptions that could change the answer on their own. For each one it says where the answer changes, and how likely
-that is.
+These checks prove that a reason exists, not that it is a good one. That is why the page starts with the assumptions
+that could change the answer on their own. For each one it says where the answer changes, and how likely that is.
 
 ## How it is built
 
-Python checks the form of every entry. The core checks the logic, calculates and draws. It is written in Rust, and is small
-enough to go into every saved page as WebAssembly. Python and the page run the same code, so a number recalculated in the
-page can't differ from the saved one. [Performance](docs/performance.md) has the measurements.
+Python checks the form of every entry. The core checks the logic, calculates and draws. It is written in Rust, and is
+small enough to go into every saved page as WebAssembly. Python and the page run the same code, so a number recalculated
+in the page can't differ from the saved one.
+[Performance](https://github.com/jperod/claimgraph/blob/main/docs/performance.md) has the measurements.
 
-| Folder                              | Contents                                                |
-| ----------------------------------- | ------------------------------------------------------- |
-| `crates/core/`                      | Checks, formulas, random draws, layout and drawing      |
-| `crates/python/`, `crates/browser/` | Thin bindings around the core                           |
-| `python/claimgraph/`                | Pydantic models, templates, saved records, command line |
-| `examples/`, `tests/`               | Made-up models, and tests against calculations by hand  |
-| `benchmarks/`                       | The measurements in [Performance](docs/performance.md)  |
+| Folder                              | Contents                                                                                              |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `crates/core/`                      | Checks, formulas, random draws, layout and drawing                                                    |
+| `crates/python/`, `crates/browser/` | Thin bindings around the core                                                                         |
+| `python/claimgraph/`                | Pydantic models, templates, saved records, command line                                               |
+| `examples/`, `tests/`               | Made-up models, and tests against calculations by hand                                                |
+| `benchmarks/`                       | The measurements in [Performance](https://github.com/jperod/claimgraph/blob/main/docs/performance.md) |
+
+To run it from the source, you need [git](https://git-scm.com/), a recent uv and [Rust](https://rustup.rs/). The first
+run compiles the core, which takes a minute or two:
 
 ```bash
+git clone https://github.com/jperod/claimgraph
+cd claimgraph
+uv run claimgraph calculate examples/cafe.json
 cargo test -p claimgraph-core
 uv run pytest        # the page tests need Google Chrome
 uv run ruff check
@@ -281,9 +297,12 @@ uv run ruff check
 
 Version 0.1, an early preview:
 
-- **Tested:** every change runs all tests on Linux, including the page in Chrome. macOS and Windows haven't been tried.
+- **Tested:** every change runs all tests on Linux, macOS and Windows, including the page in Chrome.
+- **Ready-made packages:** for Linux and macOS (Intel, AMD and ARM) and for Windows (Intel and AMD). On other systems,
+  `pip` compiles the source, which needs Rust.
 - **Can still change:** the file format and the names in Python.
-- **Not there yet:** ready-made packages, so you need Rust to install it. [ROADMAP.md](ROADMAP.md) has what comes next.
+  [CHANGELOG.md](https://github.com/jperod/claimgraph/blob/main/CHANGELOG.md) has what changed, and
+  [ROADMAP.md](https://github.com/jperod/claimgraph/blob/main/ROADMAP.md) what comes next.
 
 ## Contributing
 
@@ -291,10 +310,15 @@ Help is welcome, also without writing code:
 
 - **Try it on a question of your own**, and tell us where you got stuck. This helps most right now.
 - **Send a model that it handles badly.** Open an issue with the smallest graph that shows it, with made-up numbers.
-- **Pick something from the [roadmap](ROADMAP.md).** Open an issue first, so that nobody does the work twice.
+- **Pick something from the [roadmap](https://github.com/jperod/claimgraph/blob/main/ROADMAP.md).** Open an issue first,
+  so that nobody does the work twice.
 
-[CONTRIBUTING.md](CONTRIBUTING.md) has the details, and [AGENTS.md](AGENTS.md) the commands and the rules for a change.
+[CONTRIBUTING.md](https://github.com/jperod/claimgraph/blob/main/CONTRIBUTING.md) has the details, and
+[AGENTS.md](https://github.com/jperod/claimgraph/blob/main/AGENTS.md) the commands and the rules for a change.
 
 ## License
 
-[MIT](LICENSE). The bundled Inter font has its own [Open Font License](crates/python/fonts/OFL.txt).
+[MIT](https://github.com/jperod/claimgraph/blob/main/LICENSE). The bundled Inter font has its own
+[Open Font License](https://github.com/jperod/claimgraph/blob/main/crates/python/fonts/OFL.txt), and the Rust libraries
+inside have [theirs](https://github.com/jperod/claimgraph/blob/main/crates/python/THIRD-PARTY-LICENSES.txt), which are
+as free as MIT.

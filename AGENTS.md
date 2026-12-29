@@ -21,8 +21,8 @@ cp examples/output/coffee_chain.{html,png} examples/   # a test fails when the p
 
 ## Rules
 
-- **Everything here is public, with its whole history.** Never commit anything private, such as names, e-mail addresses or
-  real models of a person or company. Examples are made up.
+- **Everything here is public, with its whole history.** Never commit anything private, such as names, e-mail addresses
+  or real models of a person or company. Examples are made up.
 - Python checks the form of an entry, such as a missing reason (`models.py`). Everything else belongs in `crates/core`:
   the logic, the calculation and the drawing. The page only calls the core.
 - The form of a graph is written down twice, in `models.py` and in `model.rs`. Change both: Rust ignores a field that it
@@ -33,10 +33,25 @@ cp examples/output/coffee_chain.{html,png} examples/   # a test fails when the p
 - Say what doesn't work. The tables in the README have to stay true.
 - Plain English and short sentences, in the documents and in the code.
 
+## Release
+
+Only the workflow [release.yml](.github/workflows/release.yml) sends packages to PyPI, never a computer of a person.
+
+1. Raise the version in `Cargo.toml` and run `cargo check`, so that `Cargo.lock` follows. Add it to `CHANGELOG.md`,
+   commit and push.
+2. Rehearse: start the workflow `release` by hand on GitHub. It builds and tests every package, and uploads nothing.
+3. Publish a release on GitHub with the tag `v` and the version, such as `v0.1.1`. The packages are on PyPI a few
+   minutes later.
+
+A version on PyPI can never be uploaded again, not even after it was deleted. When something is wrong, raise the
+version.
+
 ## Dependencies
 
 - Use as few as possible. A dependency for one small check in a test isn't worth its risk.
 - Update when there is a security fix, or about once a month: `cargo update` and `uv lock --upgrade`, then all checks.
-- Don't take a version that is less than a week old, unless it fixes a security problem. Bad releases are usually found in
-  their first days.
+- Don't take a version that is less than a week old, unless it fixes a security problem. Bad releases are usually found
+  in their first days.
 - When an update brings in a package that wasn't there before, look up who makes it.
+- After every change of `Cargo.lock`, run `uv run release/licenses.py`. It collects the license texts that go into the
+  packages, and stops at a license that nobody has checked yet.

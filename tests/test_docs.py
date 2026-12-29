@@ -121,3 +121,7 @@ def test_every_link_to_a_file_works(name):
     text = (ROOT / name).read_text(encoding="utf-8")
     links = re.findall(r"\]\(([^)#:]+)\)", text)
     assert [link for link in links if not (ROOT / name).parent.joinpath(link).exists()] == []
+    # PyPI shows the README too, and there a link needs the full address.
+    full = r"\((?:https://github\.com/jperod/claimgraph/blob|https://raw\.githubusercontent\.com/jperod/claimgraph)/main/([^)#]+)"
+    assert [link for link in re.findall(full, text) if not (ROOT / link).exists()] == []
+    assert name != Path("README.md") or links == []
